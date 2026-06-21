@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% if bio %}{{ bio.name }}{% else %}Portfolio{% endif %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">{% if bio %}{{ bio.name|truncatewords:1 }}{% else %}Dev{% endif %}<span class="dot">.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-grid"></div>
+  <div class="container hero-content">
+    <div class="hero-text">
+      <p class="hero-eyebrow">Hello, I'm</p>
+      <h1 class="hero-name">{% if bio %}{{ bio.name }}{% else %}Your Name{% endif %}</h1>
+      <h2 class="hero-title">{% if bio %}{{ bio.job_title }}{% else %}Full Stack Developer{% endif %}</h2>
+      <p class="hero-desc">{% if bio %}{{ bio.description|truncatewords:30 }}{% else %}A passionate developer building modern web experiences.{% endif %}</p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+      </div>
+      <div class="hero-socials">
+        {% if bio and bio.github %}<a href="{{ bio.github }}" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>{% endif %}
+        {% if bio and bio.linkedin %}<a href="{{ bio.linkedin }}" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i></a>{% endif %}
+        {% if bio and bio.email %}<a href="mailto:{{ bio.email }}"><i class="fas fa-envelope"></i></a>{% endif %}
+      </div>
+    </div>
+    {% if bio and bio.profile_picture %}
+    <div class="hero-img-wrap">
+      <div class="hero-img-ring"></div>
+      <img src="{{ bio.profile_picture.url }}" alt="{{ bio.name }}" class="hero-img"/>
+    </div>
+    {% else %}
+    <div class="hero-img-wrap">
+      <div class="hero-img-ring"></div>
+      <div class="hero-img-placeholder"><i class="fas fa-user"></i></div>
+    </div>
+    {% endif %}
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">01</span>
+      <h2 class="section-title">About Me</h2>
+    </div>
+    {% if bio %}
+    <div class="about-grid">
+      <div class="about-text">
+        <p>{{ bio.description }}</p>
+      </div>
+      <div class="about-info-cards">
+        {% if bio.location %}
+        <div class="info-card"><i class="fas fa-map-marker-alt"></i><div><span>Location</span><strong>{{ bio.location }}</strong></div></div>
+        {% endif %}
+        {% if bio.email %}
+        <div class="info-card"><i class="fas fa-envelope"></i><div><span>Email</span><strong>{{ bio.email }}</strong></div></div>
+        {% endif %}
+        {% if bio.phone %}
+        <div class="info-card"><i class="fas fa-phone"></i><div><span>Phone</span><strong>{{ bio.phone }}</strong></div></div>
+        {% endif %}
+      </div>
+    </div>
+    {% else %}
+    <p class="empty-state">No bio data yet. Add it via the admin panel.</p>
+    {% endif %}
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section section-alt" id="education">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">02</span>
+      <h2 class="section-title">Education</h2>
+    </div>
+    {% if educations %}
+    <div class="timeline">
+      {% for edu in educations %}
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-meta">
+            <span class="timeline-date">{{ edu.duration }}</span>
+            {% if edu.gpa %}<span class="badge">GPA: {{ edu.gpa }}</span>{% endif %}
+          </div>
+          <h3 class="timeline-title">{{ edu.degree }}</h3>
+          <p class="timeline-sub">{{ edu.institution }}{% if edu.field_of_study %} · {{ edu.field_of_study }}{% endif %}</p>
+          {% if edu.description %}<p class="timeline-desc">{{ edu.description }}</p>{% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-state">No education data yet.</p>
+    {% endif %}
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">03</span>
+      <h2 class="section-title">Skills</h2>
+    </div>
+    {% if skill_categories %}
+    <div class="skills-outer">
+      {% for category in skill_categories %}
+      <div class="skill-group">
+        <h3 class="skill-group-title">{{ category.name }}</h3>
+        <div class="skills-grid">
+          {% for skill in category.skills.all %}
+          <div class="skill-card">
+            {% if skill.icon %}<i class="{{ skill.icon }} skill-icon colored"></i>{% else %}<span class="skill-initial">{{ skill.name|first }}</span>{% endif %}
+            <span class="skill-name">{{ skill.name }}</span>
+            <div class="skill-bar-wrap">
+              <div class="skill-bar" style="--pct: {{ skill.level_percent }}%"></div>
+            </div>
+            <span class="skill-level-label">{{ skill.get_level_display }}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-state">No skills data yet.</p>
+    {% endif %}
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section section-alt" id="experience">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">04</span>
+      <h2 class="section-title">Experience</h2>
+    </div>
+    {% if experiences %}
+    <div class="timeline">
+      {% for exp in experiences %}
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-meta">
+            <span class="timeline-date">{{ exp.duration }}</span>
+            <span class="badge badge-{{ exp.exp_type }}">{{ exp.get_exp_type_display }}</span>
+            {% if exp.location %}<span class="timeline-loc"><i class="fas fa-map-marker-alt"></i> {{ exp.location }}</span>{% endif %}
+          </div>
+          <h3 class="timeline-title">{{ exp.title }}</h3>
+          <p class="timeline-sub">{{ exp.organization }}</p>
+          <p class="timeline-desc">{{ exp.description }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-state">No experience data yet.</p>
+    {% endif %}
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">05</span>
+      <h2 class="section-title">Projects</h2>
+    </div>
+    {% if projects %}
+    <div class="projects-grid">
+      {% for project in projects %}
+      <div class="project-card {% if project.featured %}featured{% endif %}">
+        {% if project.featured %}<span class="featured-badge">Featured</span>{% endif %}
+        <div class="project-img-wrap">
+          {% if project.image %}
+          <img src="{{ project.image.url }}" alt="{{ project.title }}" class="project-img"/>
+          {% else %}
+          <div class="project-img-placeholder"><i class="fas fa-code"></i></div>
+          {% endif %}
+        </div>
+        <div class="project-body">
+          <h3 class="project-title">{{ project.title }}</h3>
+          <p class="project-desc">{{ project.description }}</p>
+          <div class="project-tags">
+            {% for tech in project.tech_list %}
+            <span class="tag">{{ tech }}</span>
+            {% endfor %}
+          </div>
+          <div class="project-links">
+            {% if project.github_url %}<a href="{{ project.github_url }}" target="_blank" class="proj-link"><i class="fab fa-github"></i> Code</a>{% endif %}
+            {% if project.live_url %}<a href="{{ project.live_url }}" target="_blank" class="proj-link proj-link-live"><i class="fas fa-external-link-alt"></i> Live</a>{% endif %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-state">No projects data yet.</p>
+    {% endif %}
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section section-alt" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">06</span>
+      <h2 class="section-title">Contact</h2>
+    </div>
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <p class="contact-tagline">Let's build something together.</p>
+        {% if bio %}
+        <div class="contact-details">
+          {% if bio.email %}<a href="mailto:{{ bio.email }}" class="contact-row"><i class="fas fa-envelope"></i><span>{{ bio.email }}</span></a>{% endif %}
+          {% if bio.phone %}<div class="contact-row"><i class="fas fa-phone"></i><span>{{ bio.phone }}</span></div>{% endif %}
+          {% if bio.location %}<div class="contact-row"><i class="fas fa-map-marker-alt"></i><span>{{ bio.location }}</span></div>{% endif %}
+        </div>
+        <div class="contact-socials">
+          {% if bio.github %}<a href="{{ bio.github }}" target="_blank"><i class="fab fa-github"></i></a>{% endif %}
+          {% if bio.linkedin %}<a href="{{ bio.linkedin }}" target="_blank"><i class="fab fa-linkedin-in"></i></a>{% endif %}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <p>© 2026 {% if bio %}{{ bio.name }}{% else %}Portfolio{% endif %}. Built with Django.</p>
+    <a href="/admin/" class="footer-admin">Admin Panel</a>
+  </div>
+</footer>
+
+<script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
